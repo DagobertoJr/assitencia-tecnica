@@ -1,11 +1,11 @@
 # Nome do sistema
-    **InfoCad** sistema para gestão de assitencia tecnica
+**InfoCad** sistema para gestão de assitencia tecnica
 
 ## Funcionalidades
-    cadastro e listagem com nome, telefone e email com validação
+cadastro e listagem com nome, telefone e email com validação
 
 ## Tecnologias
-    React, javaScript, NodeJs
+React, javaScript, Node.Js
 
 ## Proximos passos
 
