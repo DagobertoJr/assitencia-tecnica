@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { Routes, Route, Navigate } from "react-router-dom"
 import Dashboard from "./pages/Dashboard"
 import Clientes from "./pages/Clientes"
@@ -7,6 +8,12 @@ import Header from './components/Header'
 import Sidebar from './components/Sidebar'
 
 function App() {
+    const [clientes, setClientes] = useState([]);
+
+    function adicionarCliente(novoCliente) {
+        setClientes([...clientes, novoCliente])
+    }
+
     return (
         <div className="flex">
             <Sidebar />
@@ -16,7 +23,7 @@ function App() {
                     <Routes>
                         <Route path="/" element={<Navigate to="/dashboard" replace />} />
                         <Route path="/dashboard" element={<Dashboard />} />
-                        <Route path="/clientes" element={<Clientes />} />
+                        <Route path="/clientes" element={<Clientes clientes={clientes} adicionarCliente={adicionarCliente} />} />
                         <Route path="/equipamentos" element={<Equipamentos />} />
                         <Route path="/ordens-servico" element={<OrdensServico />} />
                     </Routes>

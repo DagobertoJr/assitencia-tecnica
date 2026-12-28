@@ -1,13 +1,8 @@
-import { useState } from "react";
 import ItemCliente from "./ItemCliente";
 import FormCliente from "./FormCliente";
 
-function ListaClientes() {
-    const [clientes, setClientes] = useState([]);
-
-    function adicionarCliente(novoCliente) {
-        setClientes([...clientes, novoCliente])
-    }
+function ListaClientes({clientes, adicionarCliente}) {
+    
 
     return (
 
