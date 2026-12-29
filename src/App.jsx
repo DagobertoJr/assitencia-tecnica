@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Routes, Route, Navigate } from "react-router-dom"
 import Dashboard from "./pages/Dashboard"
 import Clientes from "./pages/Clientes"
@@ -8,7 +8,19 @@ import Header from './components/Header'
 import Sidebar from './components/Sidebar'
 
 function App() {
-    const [clientes, setClientes] = useState([]);
+    const [clientes, setClientes] = useState(() => {
+        const clientes = localStorage.getItem("clientes")
+
+        if (clientes === null) {
+            return []
+        }
+
+        return JSON.parse(clientes)
+    })
+
+    useEffect(() => {
+        localStorage.setItem("clientes", JSON.stringify(clientes))
+    }, [clientes])
 
     function adicionarCliente(novoCliente) {
         setClientes([...clientes, novoCliente])
