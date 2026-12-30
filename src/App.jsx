@@ -8,22 +8,29 @@ import Header from './components/Header'
 import Sidebar from './components/Sidebar'
 
 function App() {
-    const [clientes, setClientes] = useState(() => {
-        const clientes = localStorage.getItem("clientes")
-
-        if (clientes === null) {
-            return []
-        }
-
-        return JSON.parse(clientes)
-    })
+    const [clientes, setClientes] = useState([])
 
     useEffect(() => {
-        localStorage.setItem("clientes", JSON.stringify(clientes))
-    }, [clientes])
+        fetch("http://localhost:3001/clientes")
+            .then(resposta => resposta.json())
+            .then(dados => setClientes(dados))
+    }, [])
 
-    function adicionarCliente(novoCliente) {
-        setClientes([...clientes, novoCliente])
+    async function adicionarCliente(novoCliente) {
+        const resposta = await fetch("http://localhost:3001/clientes", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(novoCliente)
+        })
+
+        if (!resposta.ok){
+            const erro = await resposta.json()
+            alert(erro.erro)
+            return
+        }
+
+        const clienteCriado = await resposta.json()
+        setClientes([...clientes, clienteCriado])
     }
 
     return (
@@ -39,7 +46,7 @@ function App() {
                         <Route path="/equipamentos" element={<Equipamentos />} />
                         <Route path="/ordens-servico" element={<OrdensServico />} />
                     </Routes>
-                    
+
                 </main>
             </div>
         </div>
